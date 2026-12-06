@@ -1,0 +1,9 @@
+group,symbols,rationale
+US large blend,SPY IVV VOO,Large-cap US equity exposure
+US total market,VTI ITOT SCHB,Broad US equity market exposure
+US small cap,IWM IJR VB,Small-cap US equity benchmarks
+US growth,VUG IWF SCHG,US growth style exposure
+US value,VTV IWD SCHV,US value style exposure
+US Treasuries,SHY IEI IEF TLT,Different duration exposures to Treasury rates
+Corporate credit,LQD VCIT VCSH,Investment-grade corporate credit
+US aggregate bonds,AGG BND SCHZ,Aggregate investment-grade US bond exposure

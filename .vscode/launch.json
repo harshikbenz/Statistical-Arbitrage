@@ -1,0 +1,7 @@
+{
+  "version":"0.2.0",
+  "configurations":[
+    {"name":"1. Ten-session accounting example","type":"debugpy","request":"launch","module":"statarb.cli","args":["tiny"],"cwd":"${workspaceFolder}","console":"integratedTerminal"},
+    {"name":"2. Validate the practice dataset","type":"debugpy","request":"launch","module":"statarb.cli","args":["validate"],"cwd":"${workspaceFolder}","console":"integratedTerminal"}
+  ]
+}

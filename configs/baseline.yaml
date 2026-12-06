@@ -1,0 +1,9 @@
+seed: 1729
+sessions: 1500
+dataset: data/synthetic
+capital: 100000
+slippage_bps: 5
+commission_bps: 1
+borrow_annual: 0.03
+adv_fraction: 0.01
+delay: 1

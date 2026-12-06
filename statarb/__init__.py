@@ -1,0 +1,1 @@
+"""Daily pairs research laboratory."""
