@@ -53,3 +53,37 @@ def test_planted_break(sample):
     rows=break_control(sample[0])
     assert rows[1]["first_alarm_sessions"]==5
     assert rows[1]["mean_abs_fixed_z"]>rows[0]["mean_abs_fixed_z"]
+
+
+@pytest.mark.parametrize("action_type", ["SPLIT", "DIVIDEND"])
+def test_actions_through_the_execution_loop(sample, action_type):
+    from types import SimpleNamespace
+
+    market, models = sample
+    config = Config(slippage_bps=0, commission_bps=0, borrow_annual=0)
+    reference = fold(market, 252, 315, models, config)
+    first_fill = reference["fills"][0]
+    effective = market.days.index(first_fill["session"]) + 1
+    instrument = first_fill["instrument"]
+    column = market.ids.index(instrument)
+    changed = copy.deepcopy(market)
+    amount = 2 if action_type == "SPLIT" else 0.25
+    changed.actions[market.days[effective]] = [SimpleNamespace(
+        type=action_type, instrument_id=instrument, value=amount,
+        payment=market.days[effective + 3],
+    )]
+    if action_type == "SPLIT":
+        changed.open[effective:, column] /= amount
+        changed.close[effective:, column] /= amount
+    actual = fold(changed, 252, 315, models, config, through=effective)
+    expected = reference["ledger"][effective - 252]
+    last = actual["ledger"][-1]
+    entitlement = 0
+    if action_type == "DIVIDEND":
+        units = sum(fill["quantity"] for fill in reference["fills"]
+                    if fill["instrument"] == instrument
+                    and fill["session"] < market.days[effective])
+        entitlement = amount * units
+        assert last["cash"] == pytest.approx(expected["cash"], abs=1e-8)
+        assert last["receivable"] == pytest.approx(entitlement, abs=1e-8)
+    assert last["equity"] == pytest.approx(expected["equity"] + entitlement, abs=1e-8)

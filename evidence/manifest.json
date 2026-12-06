@@ -3,7 +3,7 @@
     ".venv/bin/statarb",
     "run",
     "--out",
-    "runs/release"
+    "runs/published"
   ],
   "arrow": null,
   "blas": [],
@@ -34,9 +34,9 @@
     "slippage_bps": 5.0
   },
   "cpu": "arm64",
-  "dirty": true,
-  "elapsed_seconds": 2.6699332920252346,
-  "finished": "2026-12-06T18:20:39.025021+00:00",
+  "dirty": false,
+  "elapsed_seconds": 2.7469181250198744,
+  "finished": "2026-12-06T18:24:56.092015+00:00",
   "freeze_hash": "43a46a44e335bde453eb09aabeb294bf91677c06b04ff8179d3560db6679721f",
   "inputs": {
     "actions.csv": "43ba3ba900e53d212b8cd5499d67d95003fcc6a67a15cb8f64865990f30d3cbc",
@@ -70,10 +70,10 @@
     "trades.csv": "88c11e428af016c9d60314fe9d1ce57f89127ad2334ad2d50f710905d4532533",
     "universe.csv": "094c376715be92b284793e80550f766b1d182c3ad2ee0b58b3269157412137af"
   },
-  "peak_rss_mb": 219.03125,
+  "peak_rss_mb": 195.453125,
   "platform": "macOS-27.0.1-arm64-arm-64bit",
   "python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
-  "revision": "b4e754e48a143b4f242382d0d16414b2a0590aba",
+  "revision": "83f4e8211caa6bbf52f3f68581b6436c04f72cbf",
   "run_id": "862d4da03d37813e",
   "sessions": 1500,
   "source": {
@@ -100,7 +100,7 @@
     "statarb/strategy/signals.py": "38e7814d0d15e92f4b35badd83d1fe826be3290cea2d5e4677af2bb03d7b0e50",
     "statarb/tiny.py": "fbcf7f175d07530ad82af664c3a66c96db16b1e0e47c766f82eaccc41390b3b4"
   },
-  "started": "2026-12-06T18:20:36.355163+00:00",
+  "started": "2026-12-06T18:24:53.345175+00:00",
   "versions": {
     "matplotlib": "3.10.9",
     "numpy": "2.3.2",

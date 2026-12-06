@@ -7,7 +7,7 @@ Run `862d4da03d37813e` used 20 instruments and 1500 practice sessions. The final
 | fixed | 2.06% | -0.20% | 14 |
 | fixed_monitor | 2.06% | -0.20% | 14 |
 
-The full study and reporting pass took 2.67 seconds. Peak process RSS was 219.0 MiB. The manifest records the machine, numerical libraries and input hashes.
+The full study and reporting pass took 2.75 seconds. Peak process RSS was 195.5 MiB. The manifest records the machine, numerical libraries and input hashes.
 
 ![Synthetic gross and net equity](equity.png)
 
