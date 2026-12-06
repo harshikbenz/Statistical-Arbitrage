@@ -1,0 +1,20 @@
+{
+  "mode": "replay",
+  "elapsed_sessions": 20,
+  "start": "2019-10-17",
+  "config_hash": "5b0802b3b80dfec5ebaf634091781ed555c808fd97b1f0b67ef9b8308b4f28da",
+  "last": "2019-11-13",
+  "drawdown": -0.0020193877513252634,
+  "turnover": 0.40086131422518106,
+  "signal_day_fraction": 0.1,
+  "total_cost": 39.63306981638164,
+  "historical_comparison": {
+    "sessions": 252,
+    "drawdown": -0.0020193877513252634,
+    "turnover_per_session": 0.02219106534568323,
+    "cost_per_session": 2.003783978161696,
+    "signal_day_fraction": 0.1111111111111111
+  },
+  "turnover_per_session": 0.020043065711259054,
+  "cost_per_session": 1.9816534908190822
+}

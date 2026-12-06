@@ -1,0 +1,27 @@
+{
+  "config": {
+    "adv_fraction": 0.01,
+    "borrow_annual": 0.03,
+    "capital": 100000.0,
+    "commission_bps": 1.0,
+    "dataset": "data/synthetic",
+    "delay": 1,
+    "seed": 1729,
+    "sessions": 1500,
+    "slippage_bps": 5.0
+  },
+  "first_holdout": "2019-10-17",
+  "last_development": "2019-10-16",
+  "parameters": [
+    2.0,
+    0.5,
+    20
+  ],
+  "rule": "maximum pooled development Sharpe; first grid entry breaks ties",
+  "variants": [
+    "fixed",
+    "fixed_monitor",
+    "adaptive",
+    "adaptive_monitor"
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "baselines": {
+    "cash": 0.0,
+    "equal_weight_mark_to_market": 0.022108281500033744,
+    "predeclared_pair": 0.00747156906488744
+  },
+  "bootstrap": [
+    {
+      "annual_mean_ci": [
+        0.007926459936611088,
+        0.03528340766278975
+      ],
+      "block": 5,
+      "paired_vs_fixed_ci": [
+        0.0,
+        0.0
+      ],
+      "variant": "fixed"
+    },
+    {
+      "annual_mean_ci": [
+        0.009694253513635403,
+        0.033918502914452045
+      ],
+      "block": 10,
+      "paired_vs_fixed_ci": [
+        0.0,
+        0.0
+      ],
+      "variant": "fixed"
+    },
+    {
+      "annual_mean_ci": [
+        0.00984706088486042,
+        0.0334490076766915
+      ],
+      "block": 20,
+      "paired_vs_fixed_ci": [
+        0.0,
+        0.0
+      ],
+      "variant": "fixed"
+    },
+    {
+      "annual_mean_ci": [
+        0.007926459936611088,
+        0.03528340766278975
+      ],
+      "block": 5,
+      "paired_vs_fixed_ci": [
+        0.0,
+        0.0
+      ],
+      "variant": "fixed_monitor"
+    },
+    {
+      "annual_mean_ci": [
+        0.009694253513635403,
+        0.033918502914452045
+      ],
+      "block": 10,
+      "paired_vs_fixed_ci": [
+        0.0,
+        0.0
+      ],
+      "variant": "fixed_monitor"
+    },
+    {
+      "annual_mean_ci": [
+        0.00984706088486042,
+        0.0334490076766915
+      ],
+      "block": 20,
+      "paired_vs_fixed_ci": [
+        0.0,
+        0.0
+      ],
+      "variant": "fixed_monitor"
+    },
+    {
+      "annual_mean_ci": [
+        0.003489770940297876,
+        0.027090731818964917
+      ],
+      "block": 5,
+      "paired_vs_fixed_ci": [
+        -0.01645707349514625,
+        0.0027582624689975648
+      ],
+      "variant": "adaptive"
+    },
+    {
+      "annual_mean_ci": [
+        0.005310800571599059,
+        0.026018971338581175
+      ],
+      "block": 10,
+      "paired_vs_fixed_ci": [
+        -0.01593260762396454,
+        0.002204343108904502
+      ],
+      "variant": "adaptive"
+    },
+    {
+      "annual_mean_ci": [
+        0.006742525555581538,
+        0.025257265778701604
+      ],
+      "block": 20,
+      "paired_vs_fixed_ci": [
+        -0.014917969348183235,
+        0.003172278253571688
+      ],
+      "variant": "adaptive"
+    },
+    {
+      "annual_mean_ci": [
+        0.003489770940297876,
+        0.027090731818964917
+      ],
+      "block": 5,
+      "paired_vs_fixed_ci": [
+        -0.01645707349514625,
+        0.0027582624689975648
+      ],
+      "variant": "adaptive_monitor"
+    },
+    {
+      "annual_mean_ci": [
+        0.005310800571599059,
+        0.026018971338581175
+      ],
+      "block": 10,
+      "paired_vs_fixed_ci": [
+        -0.01593260762396454,
+        0.002204343108904502
+      ],
+      "variant": "adaptive_monitor"
+    },
+    {
+      "annual_mean_ci": [
+        0.006742525555581538,
+        0.025257265778701604
+      ],
+      "block": 20,
+      "paired_vs_fixed_ci": [
+        -0.014917969348183235,
+        0.003172278253571688
+      ],
+      "variant": "adaptive_monitor"
+    }
+  ],
+  "variants": {
+    "adaptive": {
+      "average_trade": 105.85198935759553,
+      "borrow": 135.26834368846576,
+      "cagr": 0.014323108065302792,
+      "drawdown": -0.002146478923065187,
+      "fees": 52.28849253078339,
+      "gross_pnl": 1825.0756167907853,
+      "hit_rate": 0.9230769230769231,
+      "leg_fills": 52,
+      "market_beta": -0.010643925607703594,
+      "mean_holding": 8.76923076923077,
+      "net_return": 0.0137607586164874,
+      "rejections": 0,
+      "sharpe": 2.1232054451998765,
+      "slippage": 261.44291892279233,
+      "time_invested": 0.4126984126984127,
+      "trades": 13,
+      "turnover": 5.18569930819764,
+      "vol": 0.006446855946782722
+    },
+    "adaptive_monitor": {
+      "average_trade": 105.85198935759553,
+      "borrow": 135.26834368846576,
+      "cagr": 0.014323108065302792,
+      "drawdown": -0.002146478923065187,
+      "fees": 52.28849253078339,
+      "gross_pnl": 1825.0756167907853,
+      "hit_rate": 0.9230769230769231,
+      "leg_fills": 52,
+      "market_beta": -0.010643925607703594,
+      "mean_holding": 8.76923076923077,
+      "net_return": 0.0137607586164874,
+      "rejections": 0,
+      "sharpe": 2.1232054451998765,
+      "slippage": 261.44291892279233,
+      "time_invested": 0.4126984126984127,
+      "trades": 13,
+      "turnover": 5.18569930819764,
+      "vol": 0.006446855946782722
+    },
+    "fixed": {
+      "average_trade": 147.178593486215,
+      "borrow": 165.68838041625372,
+      "cagr": 0.021449995552674128,
+      "drawdown": -0.0020193877513252634,
+      "fees": 56.54409011951019,
+      "gross_pnl": 2565.4538713037555,
+      "hit_rate": 1.0,
+      "leg_fills": 56,
+      "market_beta": -0.010348232899701543,
+      "mean_holding": 9.928571428571429,
+      "net_return": 0.020605003088070006,
+      "rejections": 0,
+      "sharpe": 2.8774982036148886,
+      "slippage": 282.72109196098353,
+      "time_invested": 0.4523809523809524,
+      "trades": 14,
+      "turnover": 5.592148467112175,
+      "vol": 0.007096959609602997
+    },
+    "fixed_monitor": {
+      "average_trade": 147.178593486215,
+      "borrow": 165.68838041625372,
+      "cagr": 0.021449995552674128,
+      "drawdown": -0.0020193877513252634,
+      "fees": 56.54409011951019,
+      "gross_pnl": 2565.4538713037555,
+      "hit_rate": 1.0,
+      "leg_fills": 56,
+      "market_beta": -0.010348232899701543,
+      "mean_holding": 9.928571428571429,
+      "net_return": 0.020605003088070006,
+      "rejections": 0,
+      "sharpe": 2.8774982036148886,
+      "slippage": 282.72109196098353,
+      "time_invested": 0.4523809523809524,
+      "trades": 14,
+      "turnover": 5.592148467112175,
+      "vol": 0.007096959609602997
+    }
+  }
+}
