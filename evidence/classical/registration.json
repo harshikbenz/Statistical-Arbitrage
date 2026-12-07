@@ -1,0 +1,53 @@
+{
+  "config": {
+    "adv_fraction": 0.01,
+    "borrow_annual": 0.03,
+    "capital": 100000.0,
+    "commission_bps": 1.0,
+    "dataset": "data/synthetic",
+    "delay": 1,
+    "seed": 1729,
+    "sessions": 1500,
+    "slippage_bps": 5.0
+  },
+  "excluded_holdout": "2019-10-17",
+  "hedges": [
+    "fixed",
+    "rolling"
+  ],
+  "input_hashes": {
+    "actions.csv": "43ba3ba900e53d212b8cd5499d67d95003fcc6a67a15cb8f64865990f30d3cbc",
+    "bars.csv": "6366d61ad313ffcce1c06e3d57a0235db674b3995e92fa17172542dffc1368b7",
+    "calendar.csv": "36b693cb3d2f6345cbe539fe3335862b6323b4b208b8fc5f826c01fa2a0171e6",
+    "instruments.csv": "1e1ca3f806835370b02c35c71e6fa2ee5931ac36bc34a8dffc0202f127c37427",
+    "source.json": "6ea73279fdcb89f72f5ce7c6c36ad44bf17203ed577315ed284e6d3c31c37a43"
+  },
+  "methods": [
+    "cointegration",
+    "distance"
+  ],
+  "parameters": [
+    2,
+    0.5,
+    20
+  ],
+  "rolling_window": 63,
+  "source_hashes": {
+    "statarb/__init__.py": "7c2213c06375e5e5af64dd9bf82d9eb06b11678a0270175e48dcceb9ff423eaa",
+    "statarb/cli.py": "731abbfe23428260404cb8cafef1395473fd8ed9b4de402f8dc8fc032e669904",
+    "statarb/config.py": "3e1f0dd6211ef2d589af348d53aa4272568da3fced21ce6d9d1ab64ea407fa5c",
+    "statarb/data/snapshot.py": "e708834cce70cab33212f54e6a94208588d4a074e2f6e075df59c1407e522e69",
+    "statarb/evaluation/classical.py": "532ee284f38f4117cfca6738a8fbab96127c0188964f4c19f2f79be59a9db78b",
+    "statarb/evaluation/controls.py": "d8aa3c7cc5fdecaabe63834c4012c3badaf4ee5c04d92a19cd7d541ed65b5666",
+    "statarb/evaluation/report.py": "84f4b7b62d0ed4534a985a6f7e37ec64bf48c23ce5d7554fb4f3bec893ff50e2",
+    "statarb/evaluation/study.py": "643f54df1721e3ad2ecbc5f1a1775dedfe2407b34ae27caadb7b2d1cd6a15fe8",
+    "statarb/paper/journal.py": "3fef0bb1db8c8ac31f71d37a9ea64f7e4b64767227fad42c14768561e392a6b5",
+    "statarb/paper/status.py": "dd0591234db77043ddbc34c6cca9b50d32502edbc57defeb0d312407b05e8c3b",
+    "statarb/research/classical.py": "5701652d9620aff36f7b2f98c1b24032ba04f94bddc3c3265ab782dd97650de2",
+    "statarb/research/formation.py": "75dcff76f02952d9cfc6e52ed3d5dc56a5ee06ab3f1f476a61b06d3663b69441",
+    "statarb/simulation/accounting.py": "9103cb13b6f64d38083aee14245179670dd72607b885ca06d1cdda0c17aa56aa",
+    "statarb/simulation/engine.py": "9d88588b0f9b22b585d699e26fa138d8d04375a1764f644185384808ec084302",
+    "statarb/strategy/signals.py": "38e7814d0d15e92f4b35badd83d1fe826be3290cea2d5e4677af2bb03d7b0e50",
+    "statarb/tiny.py": "fbcf7f175d07530ad82af664c3a66c96db16b1e0e47c766f82eaccc41390b3b4"
+  }
+}

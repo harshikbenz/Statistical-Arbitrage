@@ -173,7 +173,20 @@ def fold(m,start,end,models,cfg,params=(2,.5,20),variant="fixed",capital=None,th
                 if "adaptive" in variant:
                     z,b.beta,b.p,error,variance=kalman(b.beta,b.p,model.q,model.variance,model.a,marks[x],marks[y])
             else: b.alarm=0
-            invalid=not .1<=b.beta<=10 or not np.isfinite(b.p)
+            rolling_invalid = False
+            if observed and "rolling" in variant:
+                from ..research.classical import rolling_score
+                history = m.close[t-63:t, [x,y]].copy()
+                for offset, history_day in enumerate(m.days[t-63:t]):
+                    for action in m.actions.get(history_day, []):
+                        if action.type == "SPLIT" and action.instrument_id in (m.ids[x], m.ids[y]):
+                            column = 0 if action.instrument_id == m.ids[x] else 1
+                            history[:offset,column] /= action.value
+                try:
+                    z, b.beta = rolling_score(history[:,0], history[:,1], marks[x], marks[y])
+                except ValueError:
+                    rolling_invalid = True
+            invalid=rolling_invalid or not .1<=b.beta<=10 or not np.isfinite(b.p)
             target,reason=signal(b.state,z,t-b.entered+1,*params,paused=b.paused or invalid)
             if b.paused and observed and not b.state and params[0]<abs(z)<4:
                 rows["events"].append(dict(session=day,pair=b.key,event="skipped_paused_entry"))

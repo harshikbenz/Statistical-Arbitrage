@@ -1,5 +1,7 @@
 # Statistical Arbitrage Lab
 
+[![Research checks](https://github.com/harshikbenz/Statistical-Arbitrage/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/harshikbenz/Statistical-Arbitrage/actions/workflows/tests.yml)
+
 **Problem statement.** When two related funds move unusually far apart, can a position in both funds profit from the gap closing after execution costs? Does updating the hedge or pausing after a persistent break improve the result? This project gives you a working simulator, an offline experiment, a trade ledger you can audit, and a guided first lesson.
 
 **Start here if you're learning.** Open [the walkthrough](docs/learn.md), run the ten-session example below, then trace the first two records in [the order sample](evidence/orders_sample.csv) and [the fill sample](evidence/fills_sample.csv). [Measured results and release status](docs/results.md) explain what the evidence supports.
@@ -52,3 +54,7 @@ Five related pairs are planted among 20 synthetic instruments. Independent walks
 ## Reproduce with ETF data
 
 The working demonstration ships synthetic prices generated from a seed. The real study requires a licensed raw ETF panel with corporate actions and an exchange calendar. The declared survivor-biased universe and import instructions are in the data card. Once you import it under data/etf-study, run `make reproduce`. No credentials, raw vendor data or brokerage connection are part of this repository.
+
+## Classical research extension
+
+Distance selection, separate ADF diagnostics, daily rolling OLS and OU estimates are implemented in a registered development experiment. Read [the lesson](docs/classical.md) and [the measured comparison](evidence/classical/comparison.csv). Run `statarb classical-study --config configs/baseline.yaml --out runs/classical-new`. The original final holdout is excluded.

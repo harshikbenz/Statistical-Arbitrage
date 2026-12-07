@@ -1,0 +1,15 @@
+{
+  "canonical_hashes": {
+    "attribution": "c7802c34a66387320401ca84409ff0fd3d282f03d54afbdf6ac97912a2296506",
+    "comparison": "8771fc1003dd93ce667beed6cb7b214c8c293c931aff1d742a00faec1c2da38d",
+    "diagnostics": "464d1d5a00f7403363598d9a098771de81fd2b7277c5265dd5f8ea1ba9ef9dca",
+    "events": "55637cda9cb982bd616ef1c1d7323c1cbaad5837c46b2ffecd834465151485aa",
+    "fills": "b65dd150f426587106169e14245c4da60d94aa969a891fbfa58c09d1f652c61a",
+    "formation": "59ea472deafaa1811490c623d71334b2b603dfccf4f285522232c4e64cd45de5",
+    "ledger": "9133ad969ea7a5952d929994b738863d62e2f078a0c537b778beeecff52a017d",
+    "orders": "b8a5f0600d77d9bddf90571c7eec00039f42adef1b1750e8ac72f919b8be91e2",
+    "signals": "2f464171f1dc04f47e426ca2eb4ed7fc38c9c582bffaf0fc8547adff14759054",
+    "trades": "943663c755abe86cfcf4e60ab5fe77edbc6ef50016bf8f7bb11005da1c07c8ac"
+  },
+  "registration_hash": "78a3484fd944a429c55c99c73131d27dde3bfd5925ad26283ced6a7d20719c50"
+}

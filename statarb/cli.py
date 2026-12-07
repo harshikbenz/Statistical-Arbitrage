@@ -30,6 +30,7 @@ def main():
     command("import-csv","source","dataset")
     command("run","config","out")
     command("evaluate","run")
+    command("classical-study","config","out")
     command("paper-init","dataset","freeze","session","journal","mode","variant")
     command("paper-step","dataset","session","journal").add_argument("--receipt")
     command("paper-correct","journal","key","note")
@@ -47,6 +48,9 @@ def main():
             m=Market(a.dataset)
             print(json.dumps(m.manifest,indent=2))
         elif a.cmd=="run": print(run(read(a.config),Path(a.out)))
+        elif a.cmd=="classical-study":
+            from .evaluation.classical import run_classical
+            print(run_classical(read(a.config), a.out))
         elif a.cmd=="evaluate": render(Path(a.run))
         elif a.cmd=="paper-init": register(a.journal,Market(a.dataset),a.session,json.loads(Path(a.freeze).read_text()),a.variant,a.mode)
         elif a.cmd=="paper-step": print("events appended",step(a.journal,Market(a.dataset),a.session,a.receipt))

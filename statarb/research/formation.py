@@ -28,7 +28,10 @@ class Model:
         return hashlib.sha256(json.dumps(asdict(self),sort_keys=True).encode()).hexdigest()[:20]
 
 
-def fit(prices, volume, ids, groups, eligible, cutoff, forced=False):
+def fit(prices, volume, ids, groups, eligible, cutoff, forced=False, method="cointegration"):
+    from .classical import distance_score
+    if method not in ("cointegration", "distance"):
+        raise ValueError("unknown selection method")
     ranked, audit, tested = [], [], []
     for x,y in combinations(range(len(ids)),2):
         if groups[ids[x]]!=groups[ids[y]] or (forced and (x,y)!=(0,1)):
@@ -44,7 +47,9 @@ def fit(prices, volume, ids, groups, eligible, cutoff, forced=False):
             continue
         corr=abs(np.corrcoef(ret.T)[0,1])
         row.update(correlation=corr,reason="screen_limit")
-        ranked.append((-corr,x,y,row))
+        distance = distance_score(xy[:,0], xy[:,1])
+        row["distance"] = distance
+        ranked.append((distance if method == "distance" else -corr,x,y,row))
     for _,x,y,row in sorted(ranked)[:100]:
         X,Y=prices[:,x],prices[:,y]
         b,a=np.polyfit(X,Y,1)
@@ -60,10 +65,10 @@ def fit(prices, volume, ids, groups, eligible, cutoff, forced=False):
         tested.append((row,(x,y,cutoff,a,b,s.mean(),r,r/np.sum((X-X.mean())**2),1e-4*r/np.mean(X**2),half,p)))
     qs=multipletests([v[-1] for _,v in tested],method="fdr_bh")[1] if tested else []
     models,used=[],set()
-    for q,(row,v) in sorted(zip(qs,tested),key=lambda t:(t[0],t[1][1][:2])):
+    for q,(row,v) in sorted(zip(qs,tested),key=lambda t:(t[1][0]["distance"] if method == "distance" else t[0],t[1][1][:2])):
         m=Model(*v,float(q))
         row["adj_p"]=q
-        if q>.05 and not forced: reason="bh_screen"
+        if method == "cointegration" and q>.05 and not forced: reason="bh_screen"
         elif not .1<=m.b<=10: reason="hedge_bounds"
         elif not 2<=m.half_life<=60 and not forced: reason="half_life"
         elif used.intersection((m.x,m.y)) or len(models)>=5: reason="overlap_or_limit"
@@ -75,11 +80,11 @@ def fit(prices, volume, ids, groups, eligible, cutoff, forced=False):
     return models,audit
 
 
-def formation(market,start,forced=False):
+def formation(market,start,forced=False, method="cointegration"):
     hist=market.close[start-252:start].copy()
     for j,d in enumerate(market.days[start-252:start]):
         for action in market.actions.get(d,[]):
             if action.type=="SPLIT":
                 hist[:j,market.ids.index(action.instrument_id)]/=action.value
     return fit(hist,market.volume[start-252:start],market.ids,market.groups,
-               market.eligible[start-1],market.close_time[start-1],forced)
+               market.eligible[start-1],market.close_time[start-1],forced,method)
