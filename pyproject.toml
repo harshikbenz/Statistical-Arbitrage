@@ -10,6 +10,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["numpy==2.3.2","pandas==2.3.3","scipy==1.16.1","statsmodels==0.14.6","pydantic==2.13.4","PyYAML==6.0.3","matplotlib==3.10.9","threadpoolctl==3.6.0"]
 
 [project.optional-dependencies]
+yahoo = ["yfinance==0.2.66"]
 parquet = ["pyarrow==20.0.0"]
 
 [project.scripts]

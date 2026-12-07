@@ -24,6 +24,7 @@ def main():
             p.add_argument("--"+key,default=default,required=default is None,
                 choices=VARIANTS if key=="variant" else ("replay","forward") if key=="mode" else None)
         return p
+    command("yahoo-download","symbols","start","end","out")
     command("tiny")
     command("generate","config")
     command("validate","dataset")
@@ -37,7 +38,10 @@ def main():
     command("paper-status","journal").add_argument("--reference",type=Path)
     a=parser.parse_args()
     try:
-        if a.cmd=="tiny":
+        if a.cmd=="yahoo-download":
+            from .data.yahoo import download
+            print(download(a.symbols.split(","),a.start,a.end,a.out))
+        elif a.cmd=="tiny":
             orders,fills,ledger=tiny()
             print("Orders",orders,"\nFills",fills,"\n",pd.DataFrame(ledger,columns=["session","cash","equity"]).to_string(index=False))
         elif a.cmd=="generate":

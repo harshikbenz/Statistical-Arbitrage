@@ -58,3 +58,7 @@ The working demonstration ships synthetic prices generated from a seed. The real
 ## Classical research extension
 
 Distance selection, separate ADF diagnostics, daily rolling OLS and OU estimates are implemented in a registered development experiment. Read [the lesson](docs/classical.md) and [the measured comparison](evidence/classical/comparison.csv). Run `statarb classical-study --config configs/baseline.yaml --out runs/classical-new`. The original final holdout is excluded.
+
+## PCA and preliminary market study
+
+See [the completion walkthrough](docs/completion.md) for the PCA strategy, delayed daily-weight reference, cost sensitivity, bootstrap intervals and Yahoo download commands.

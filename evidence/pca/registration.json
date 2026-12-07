@@ -1,0 +1,21 @@
+{
+  "source": "synthetic illustration, not market performance",
+  "window": 252,
+  "lookbacks": [
+    10,
+    20,
+    40
+  ],
+  "components": [
+    1,
+    2
+  ],
+  "cost_bps": [
+    0,
+    5,
+    10,
+    20
+  ],
+  "holdout": 252,
+  "seed": 1729
+}
